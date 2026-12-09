@@ -1,0 +1,11 @@
+
+{
+    "Lua.runtime.version": "LuaJIT",
+    "Lua.diagnostics.globals": [
+        "love"
+    ],
+    "Lua.workspace.library": [
+        "C:/LovePortable/love-api"
+    ],
+    "Lua.workspace.checkThirdParty": false
+}
