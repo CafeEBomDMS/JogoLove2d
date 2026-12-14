@@ -100,25 +100,23 @@ Um RPG de ação em pixel art inspirado em **Hyper Light Drifter**, desenvolvido
 
 ```
 luaProjeto/
-├── main.lua              # Ponto de entrada
-├── conf.lua              # Configuração LÖVE (opcional)
-├── settings.json         # Configurações salvas (auto-gerado)
-├── src/
-│   ├── asset_manager.lua # Geração de assets procedurais
-│   ├── camera.lua        # Câmera com shake, suavização, bounds
-│   ├── enemy.lua         # IA de inimigos básicos
-│   ├── game.lua          # Loop principal, coordenação
-│   ├── input.lua         # Gerenciamento de input + buffer
-│   ├── menu.lua          # Menus: principal, pause, settings
-│   ├── particles.lua     # Sistema de partículas
-│   ├── player.lua        # Jogador: movimento, combate, stats
-│   ├── projectile.lua    # Projéteis, slashes, efeitos de hit
-│   ├── settings.lua      # Persistência de configurações
-│   └── world.lua         # Mundo: tiles, colisão, spawners
-└── .vscode/
-    ├── settings.json     # Config VS Code (LuaJIT, love globals)
-    └── tasks.json        # Task "Executar LÖVE" (Ctrl+Shift+B)
+├── main.lua, conf.lua       # Entrada e configuração do LÖVE
+├── src/                     # Código de runtime do jogo
+│   ├── game.lua             # Coordenação da partida
+│   ├── player.lua, enemy.lua, projectile.lua
+│   ├── world.lua, camera.lua
+│   ├── menu.lua, input.lua
+│   ├── asset_manager.lua, sprite_loader.lua, particles.lua
+│   └── settings.lua, i18n.lua
+├── assets/sprites/          # Sprites por domínio (player, enemies, UI etc.)
+├── scripts/                 # Ferramentas de desenvolvimento
+├── temp_sprite_gen/         # Experimento separado, não usado pelo jogo
+├── .vscode/                 # Configuração e task do VS Code
+├── ARCHITECTURE.md          # Responsabilidades e regras para evoluir a estrutura
+└── SPRITES.md               # Convenções dos arquivos de sprite
 ```
+
+As configurações salvas são gravadas pelo LÖVE no diretório de dados do aplicativo, não necessariamente na raiz do projeto. Consulte [ARCHITECTURE.md](ARCHITECTURE.md) antes de adicionar ou mover módulos; mantenha `main.lua` e `conf.lua` na raiz e faça mudanças de imports junto com cada movimentação.
 
 ---
 
